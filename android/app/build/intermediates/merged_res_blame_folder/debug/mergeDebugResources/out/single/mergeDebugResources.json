@@ -1,6 +1,10 @@
 [
     {
-        "merged": "com.bridge.scanner.app-debug-70:/xml_network_security_config.xml.flat",
-        "source": "com.bridge.scanner.app-main-72:/xml/network_security_config.xml"
+        "merged": "C:\\Users\\Jinx\\.gradle\\daemon\\8.13\\com.bridge.scanner.app-debug-70:\\xml_network_security_config.xml.flat",
+        "source": "C:\\Users\\Jinx\\.gradle\\daemon\\8.13\\com.bridge.scanner.app-main-72:\\xml\\network_security_config.xml"
+    },
+    {
+        "merged": "com.bridge.scanner.app-debug-70:/xml_file_paths.xml.flat",
+        "source": "com.bridge.scanner.app-main-72:/xml/file_paths.xml"
     }
 ]

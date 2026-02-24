@@ -186,6 +186,43 @@ func uploadHandler(w http.ResponseWriter, r *http.Request) {
 	})
 }
 
+// ── Scan HTTP endpoint ─────────────────────────────────────────────────
+
+func scanHandler(cfg config) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodPost {
+			http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
+			return
+		}
+
+		var m struct {
+			Data   string `json:"data"`
+			Format string `json:"format"`
+			ScanID int64  `json:"scan_id"`
+		}
+		if err := json.NewDecoder(r.Body).Decode(&m); err != nil {
+			http.Error(w, "Invalid JSON: "+err.Error(), http.StatusBadRequest)
+			return
+		}
+		if m.Data == "" {
+			http.Error(w, "Missing data field", http.StatusBadRequest)
+			return
+		}
+		f := m.Format
+		if f == "" {
+			f = "UNKNOWN"
+		}
+
+		log.Printf("[%s] HTTP Scan [scan_id=%d] [%s]: %s", now(), m.ScanID, f, m.Data)
+		logScan(m.ScanID, f, m.Data)
+		typeText(m.Data, cfg.Suffix)
+		log.Printf("[%s] Typed successfully (HTTP)", now())
+
+		w.Header().Set("Content-Type", "application/json")
+		json.NewEncoder(w).Encode(map[string]string{"status": "ok"})
+	}
+}
+
 // ── WebSocket ──────────────────────────────────────────────────────────
 
 var upgrader = websocket.Upgrader{
@@ -273,6 +310,7 @@ func main() {
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("/upload", uploadHandler)
+	mux.HandleFunc("/scan", scanHandler(cfg))
 	mux.HandleFunc("/", wsHandler(cfg))
 
 	log.Println("==================================================")
@@ -286,6 +324,7 @@ func main() {
 	log.Println()
 	log.Printf("  WebSocket listening on port %d  (suffix: %s)", cfg.Port, cfg.Suffix)
 	log.Printf("  Photo upload endpoint: POST /upload")
+	log.Printf("  Scan sync endpoint:   POST /scan")
 	log.Println("  Waiting for scanner to connect...")
 	log.Println()
 

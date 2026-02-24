@@ -28,4 +28,12 @@ class ScanHistoryRepository(private val dao: ScanHistoryDao) {
     suspend fun delete(id: Long) {
         dao.delete(id)
     }
+
+    suspend fun markDataSent(id: Long) {
+        dao.markDataSent(id)
+    }
+
+    suspend fun getUnsynced(): List<ScanHistoryEntity> {
+        return dao.getUnsynced()
+    }
 }

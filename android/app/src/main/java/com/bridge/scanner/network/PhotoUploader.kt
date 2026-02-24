@@ -22,6 +22,48 @@ class PhotoUploader {
         .build()
 
     /**
+     * Sends scan data to the server via HTTP POST /scan.
+     * Returns true on success.
+     */
+    suspend fun sendScanData(
+        serverIp: String,
+        serverPort: Int,
+        barcodeData: String,
+        format: String,
+        scanId: Long
+    ): Boolean = withContext(Dispatchers.IO) {
+        try {
+            val url = "http://$serverIp:$serverPort/scan"
+            val json = JSONObject().apply {
+                put("data", barcodeData)
+                put("format", format)
+                put("scan_id", scanId)
+            }
+            val body = json.toString()
+                .toRequestBody("application/json".toMediaType())
+
+            val request = Request.Builder()
+                .url(url)
+                .post(body)
+                .build()
+
+            val response = client.newCall(request).execute()
+            response.use {
+                if (it.isSuccessful) {
+                    Log.d("PhotoUploader", "Scan data sent for scan_id=$scanId")
+                    true
+                } else {
+                    Log.e("PhotoUploader", "Scan data send failed: ${it.code}")
+                    false
+                }
+            }
+        } catch (e: Exception) {
+            Log.e("PhotoUploader", "Scan data send error", e)
+            false
+        }
+    }
+
+    /**
      * Uploads a photo to the server.
      * Returns the filename on success, null on failure.
      */

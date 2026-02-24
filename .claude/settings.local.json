@@ -21,7 +21,9 @@
       "Bash(ls:*)",
       "Bash(keytool:*)",
       "Bash(adb uninstall:*)",
-      "Bash(cd /c/laragon/Android/bridge/android && ./gradlew assembleRelease 2>&1)"
+      "Bash(cd /c/laragon/Android/bridge/android && ./gradlew assembleRelease 2>&1)",
+      "Bash(tail:*)",
+      "Bash(adb:*)"
     ]
   }
 }

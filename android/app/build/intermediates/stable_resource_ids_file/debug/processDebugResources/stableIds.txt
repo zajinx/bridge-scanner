@@ -1,4 +1,4 @@
-com.bridge.scanner:xml/network_security_config = 0x7f0f0000
+com.bridge.scanner:xml/network_security_config = 0x7f0f0001
 com.bridge.scanner:styleable/ViewStubCompat = 0x7f0e0039
 com.bridge.scanner:styleable/Toolbar = 0x7f0e0036
 com.bridge.scanner:styleable/SearchView = 0x7f0e002f
@@ -853,6 +853,7 @@ com.bridge.scanner:drawable/abc_tab_indicator_mtrl_alpha = 0x7f070044
 com.bridge.scanner:color/error_color_material_light = 0x7f05003b
 com.bridge.scanner:layout/notification_action = 0x7f0b001f
 com.bridge.scanner:color/ripple_material_dark = 0x7f050056
+com.bridge.scanner:xml/file_paths = 0x7f0f0000
 com.bridge.scanner:layout/abc_action_menu_layout = 0x7f0b0003
 com.bridge.scanner:dimen/tooltip_vertical_padding = 0x7f060075
 com.bridge.scanner:color/dim_foreground_material_light = 0x7f050039

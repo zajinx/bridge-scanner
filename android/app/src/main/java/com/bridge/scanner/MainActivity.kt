@@ -67,6 +67,7 @@ class MainActivity : ComponentActivity() {
                                 repository = repository,
                                 settingsStore = settingsStore,
                                 photoUploader = photoUploader,
+                                webSocketClient = webSocketClient,
                                 onBack = { navController.popBackStack() }
                             )
                         }

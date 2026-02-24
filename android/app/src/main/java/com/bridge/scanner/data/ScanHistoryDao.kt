@@ -22,4 +22,10 @@ interface ScanHistoryDao {
 
     @Query("DELETE FROM scan_history WHERE id = :id")
     suspend fun delete(id: Long)
+
+    @Query("UPDATE scan_history SET dataSent = 1 WHERE id = :id")
+    suspend fun markDataSent(id: Long)
+
+    @Query("SELECT * FROM scan_history WHERE dataSent = 0 OR (photoPath IS NOT NULL AND photoUploaded = 0) ORDER BY timestamp DESC")
+    suspend fun getUnsynced(): List<ScanHistoryEntity>
 }

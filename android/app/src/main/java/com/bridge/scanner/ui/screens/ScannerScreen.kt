@@ -93,10 +93,13 @@ fun ScannerScreen(
                 vibrate(context)
             }
 
-            // Save to Room first to get scan_id, then send via WebSocket with the id
+            // Save to Room first to get scan_id, then send via WebSocket if connected
             scope.launch(Dispatchers.IO) {
                 val scanId = repository.insertScan(scan)
-                webSocketClient.sendScan(scan, scanId)
+                if (webSocketClient.connected.value) {
+                    webSocketClient.sendScan(scan, scanId)
+                    repository.markDataSent(scanId)
+                }
 
                 if (capturePhoto) {
                     val imageCapture = imageCaptureRef.value
@@ -202,7 +205,7 @@ fun ScannerScreen(
                 Text(
                     text = if (serverIp.isBlank()) "Set server IP in Settings"
                            else if (isConnected) "Connected to $serverIp:$serverPort"
-                           else "Disconnected — reconnecting...",
+                           else "Offline mode — scans saved locally",
                     color = if (isConnected) Color(0xFF4CAF50) else Color(0xFFFFA726),
                     fontSize = 14.sp,
                     textAlign = TextAlign.Center

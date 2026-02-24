@@ -10,5 +10,6 @@ data class ScanHistoryEntity(
     val format: String,
     val timestamp: Long,
     val photoPath: String? = null,
-    val photoUploaded: Boolean = false
+    val photoUploaded: Boolean = false,
+    val dataSent: Boolean = false
 )
