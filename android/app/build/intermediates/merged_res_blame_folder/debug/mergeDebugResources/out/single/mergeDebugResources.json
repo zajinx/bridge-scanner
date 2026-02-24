@@ -1,0 +1,6 @@
+[
+    {
+        "merged": "com.bridge.scanner.app-debug-70:/xml_network_security_config.xml.flat",
+        "source": "com.bridge.scanner.app-main-72:/xml/network_security_config.xml"
+    }
+]

@@ -1,0 +1,12 @@
+{
+  "name": "barcode-bridge-server",
+  "version": "1.0.0",
+  "description": "WebSocket server that receives barcode scans from Android and types them into the active window",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ws": "^8.16.0"
+  }
+}

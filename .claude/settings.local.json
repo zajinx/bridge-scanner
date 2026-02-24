@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(timeout 3 node:*)",
+      "Bash(adb devices:*)",
+      "Bash(# Find Android Studio installation and its bundled gradle find \"\"/c/Program Files\"\" -maxdepth 3 -name \"\"gradle\"\" -type d ; find \"\"/c/Program Files \\(x86\\)\"\" -maxdepth 3 -name \"\"gradle\"\" -type d ; find \"\"$LOCALAPPDATA/Programs\"\" -maxdepth 4 -name \"\"gradle\"\" -type d ; find \"\"$LOCALAPPDATA\"\" -maxdepth 3 -name \"\"gradle-wrapper.jar\"\")",
+      "Bash(# Find the bundled Gradle in Android Studio ls \"\"/c/Program Files/Android/Android Studio/plugins/gradle/lib/\"\")",
+      "Bash(# Check if there''s a wrapper jar in any gradle cache find \"\"/c/Users/Jinx/.gradle/wrapper/dists\"\" -name \"\"gradle-wrapper.jar\"\")",
+      "Bash(# Find the actual gradle binaries in the cached dist find /c/Users/Jinx/.gradle/wrapper/dists -name \"\"gradle\"\" -type f)",
+      "Bash(# Check what AGP versions are available locally ls /c/Users/Jinx/.gradle/caches/modules-2/files-2.1/com.android.tools.build/gradle/ || echo \"\"checking maven local\"\"; find /c/Users/Jinx/.gradle/caches -path \"\"*/com.android.tools.build/gradle/*\"\" -name \"\"*.pom\"\")",
+      "Bash(./gradlew.bat assembleDebug:*)",
+      "Bash(adb install:*)",
+      "Bash(adb shell am start:*)",
+      "Bash(adb shell am:*)",
+      "Bash(cd /c/laragon/Android/bridge/server-go && go mod tidy 2>&1)",
+      "Bash(cd /c/laragon/Android/bridge/server-go && go build -ldflags=\"-s -w\" -o bridge-server.exe . 2>&1)",
+      "Bash(cd /c/laragon/Android/bridge/server-go && go build -o barcode-bridge.exe . 2>&1)",
+      "Bash(cd /c/laragon/Android/bridge/android && ./gradlew installDebug 2>&1)",
+      "Bash(cd /c/laragon/Android/bridge/android && ./gradlew installRelease 2>&1)",
+      "Bash(ls:*)",
+      "Bash(keytool:*)",
+      "Bash(adb uninstall:*)",
+      "Bash(cd /c/laragon/Android/bridge/android && ./gradlew assembleRelease 2>&1)"
+    ]
+  }
+}
